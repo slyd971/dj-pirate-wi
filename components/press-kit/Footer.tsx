@@ -218,12 +218,6 @@ export function Footer({
               PressKit For You
             </a>
           </div>
-          <Link
-            href="/mentions-legales"
-            className="mt-2 inline-flex text-[10px] uppercase tracking-[0.18em] text-white/30 transition hover:text-white/60"
-          >
-            Mentions légales
-          </Link>
         </div>
       </div>
     </footer>
