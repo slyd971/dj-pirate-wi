@@ -46,10 +46,6 @@ const piratePressKit: PressKitConfig = {
       {
         "label": "Setup",
         "href": "#rider"
-      },
-      {
-        "label": "Presse",
-        "href": "#press"
       }
     ],
     "cta": {
@@ -388,34 +384,8 @@ const piratePressKit: PressKitConfig = {
       ]
     }
   },
-  "press": {
-    "eyebrow": "07 / Ressources presse",
-    "title": "Le kit presse\nde DJ Pirate.",
-    "description": "Dossier de presse, visuels haute définition et logo, prêts à l'emploi pour les médias, festivals et organisateurs.",
-    "downloads": [
-      {
-        "label": "Pack vidéos",
-        "format": "Drive",
-        "href": "#"
-      },
-      {
-        "label": "Pack photos HD",
-        "format": "Drive",
-        "href": "#"
-      },
-      {
-        "label": "Pack logo",
-        "format": "Drive",
-        "href": "#"
-      }
-    ],
-    "bios": {
-      "short": "DJ & Beatmaker originaire de la Martinique, Pirate développe depuis 2016 une identité Open Format. Basé à Paris, il s’est produit dans de nombreuses villes françaises, en Belgique et en Suisse. Il anime aussi Urban Session, où il partage ses sets et productions.",
-      "long": "Originaire de la Martinique, DJ Pirate grandit avec la musique. Du piano à la batterie, il développe son sens du rythme avant de se tourner vers le mixage. Son parcours prend son essor en Guadeloupe à partir de 2016. Dès 2017, il se produit en club dans un univers caribéen. En 2019, il rejoint la scène du festival All Day In. Son originalité et sa technique lui permettent de s’imposer auprès du public, notamment à Lyon où il joue régulièrement dans les soirées afro-caribéennes dès 2020. Basé à Paris, il s’est produit dans de nombreuses villes françaises, en Belgique et en Suisse, développant des sets Open Format adaptés aux lieux et aux publics. Ses influences caribéennes (Shatta, Bouyon, Socca) viennent enrichir cette palette sans l’enfermer dans un genre. DJ & Beatmaker, il construit ses sets autour du groove et de la lecture du dancefloor. Il crée en 2025 l’émission Urban Session, disponible sur SoundCloud et YouTube, où il partage ses sets et ses productions aux côtés des talents qui l’inspirent."
-    }
-  },
   "contact": {
-    "eyebrow": "08 / Booking",
+    "eyebrow": "07 / Booking",
     "title": "La prochaine date\ncommence ici.",
     "description": "Clubs, festivals et événements : contactez DJ Pirate pour les disponibilités et les conditions de booking.",
     "methods": [
