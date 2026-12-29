@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import kitStyles from "@/components/press-kit/kit.module.css";
+import { getSlydPresentationClass, isSlydPoster } from "@/components/press-kit/slyd/presentation";
 import { AboutSection } from "@/components/press-kit/AboutSection";
 import { BrandsSection } from "@/components/press-kit/BrandsSection";
 import { ClubsSection } from "@/components/press-kit/ClubsSection";
@@ -23,6 +24,7 @@ import {
   getArtistGalleryHref,
   getArtistHomeHref,
   getArtistVideosHref,
+  getMenuFooterLinks,
   getResolvedNavigation,
   hasBrandsContent,
   hasGalleryContent,
@@ -105,6 +107,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
     resolvedParams?.locale
   );
   const pressKitEntry = createPressKitEntry(client);
+  const slydPoster = isSlydPoster(client);
   const pressKitConfig = pressKitEntry.config;
   const theme = getTemplateTheme(
     resolvedSearchParams?.template ?? pressKitEntry.defaultTheme
@@ -128,8 +131,11 @@ export default async function Home({ params, searchParams }: HomeProps) {
   return (
     <main
       data-client={client.slug}
+      data-pk-theme={theme.id}
+      data-pk-variant={variant.id}
+      data-pk-font={resolvedSearchParams?.font ? "custom" : undefined}
       style={{ ...getTemplateStyle(theme), ...getFontStyle(fontPreset) }}
-      className={`${kitStyles.kit} relative overflow-x-hidden bg-[var(--pk-bg)] text-[var(--pk-text)] selection:bg-[var(--pk-accent)] selection:text-white`}
+      className={`${kitStyles.kit} relative overflow-x-hidden bg-[var(--pk-bg)] text-[var(--pk-text)] selection:bg-[var(--pk-accent)] selection:text-white ${getSlydPresentationClass(client)}`}
     >
       {showLocalSwitchers && (
         <DevControlPanel
@@ -144,6 +150,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
         navigation={navigation}
         ui={pressKitConfig.ui}
         homeHref={homeHref}
+        menuLinks={getMenuFooterLinks(pressKitConfig)}
       />
       <HeroSection
         heroVariants={pressKitConfig.heroVariants}
@@ -153,9 +160,12 @@ export default async function Home({ params, searchParams }: HomeProps) {
         mobileVariant="showcase"
         logo={pressKitConfig.artist.logo.showInHero !== false ? pressKitConfig.artist.logo : undefined}
       />
-      <AboutSection about={pressKitConfig.about} />
+      <AboutSection about={pressKitConfig.about} slydPoster={slydPoster} />
       <ClubsSection
         clubs={pressKitConfig.clubs}
+        slydPoster={slydPoster}
+        brandReferences={slydPoster ? pressKitConfig.brands.items : undefined}
+        brandReferencesTitle={pressKitConfig.brands.title}
         brands={inlineBrandsBelowClubs ? pressKitConfig.brands : undefined}
       />
       {hasHighlightsContent(pressKitConfig) && pressKitConfig.highlights && (
@@ -165,6 +175,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
         <GalleryPreviewSection
           gallery={pressKitConfig.gallery}
           galleryHref={galleryHref}
+          arrowBadge={slydPoster}
         />
       )}
       {hasVideoContent(pressKitConfig) && (
@@ -182,7 +193,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
       {hasSpotifyContent(pressKitConfig) && (
         <SpotifySection spotify={pressKitConfig.spotify} />
       )}
-      {hasBrandsContent(pressKitConfig) && !inlineBrandsBelowClubs && (
+      {!slydPoster && hasBrandsContent(pressKitConfig) && !inlineBrandsBelowClubs && (
         <BrandsSection brands={pressKitConfig.brands} />
       )}
       {hasRiderContent(pressKitConfig) && pressKitConfig.rider && (

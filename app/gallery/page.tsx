@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { getSlydPresentationClass } from "@/components/press-kit/slyd/presentation";
 import kitStyles from "@/components/press-kit/kit.module.css";
 import { GalleryClient } from "@/components/gallery/GalleryClient";
 import { DevControlPanel } from "@/components/press-kit/DevControlPanel";
+import { Footer } from "@/components/press-kit/Footer";
 import { Header } from "@/components/press-kit/Header";
 import { getFontPreset, getFontStyle } from "@/data/font-presets";
 import {
   createPressKitEntry,
+  getArtistGalleryHref,
   getArtistHomeHref,
+  getArtistVideosHref,
+  getMenuFooterLinks,
   getResolvedNavigation,
   hasGalleryContent,
+  hasVideoContent,
 } from "@/data/press-kits";
 import { getTemplateStyle, getTemplateTheme } from "@/data/templates";
 import {
@@ -63,14 +69,17 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
   return (
     <main
       data-client={client.slug}
+      data-pk-theme={theme.id}
+      data-pk-font={resolvedSearchParams?.font ? "custom" : undefined}
       style={{ ...getTemplateStyle(theme), ...getFontStyle(fontPreset) }}
-      className={`${kitStyles.kit} bg-[var(--pk-bg)] px-6 py-24 text-[var(--pk-text)]`}
+      className={`${kitStyles.kit} min-h-screen bg-[var(--pk-bg)] text-[var(--pk-text)] ${getSlydPresentationClass(client)}`}
     >
       <Header
         artist={pressKitConfig.artist}
         navigation={navigation}
         ui={pressKitConfig.ui}
         homeHref={homeHref}
+        menuLinks={getMenuFooterLinks(pressKitConfig)}
       />
       {showLocalSwitchers && (
         <DevControlPanel
@@ -79,7 +88,7 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
           activeFontPresetId={fontPreset.id}
         />
       )}
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-6 py-24">
         <div className="mb-14">
           <div className="text-xs uppercase tracking-[0.35em] text-[var(--pk-accent)]">
             {pressKitConfig.gallery.eyebrow}
@@ -110,6 +119,13 @@ export default async function GalleryPage({ searchParams }: GalleryPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryJsonLd) }}
+      />
+      <Footer
+        client={client}
+        navigation={navigation}
+        homeHref={homeHref}
+        galleryHref={getArtistGalleryHref(pressKitEntry.id)}
+        videosHref={hasVideoContent(pressKitConfig) ? getArtistVideosHref(pressKitEntry.id) : ""}
       />
     </main>
   );

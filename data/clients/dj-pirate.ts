@@ -84,18 +84,19 @@ const piratePressKit: PressKitConfig = {
       "iconOnly": true
     }
   ],
-  "heroSocialsPosition": "before-stats",
   "heroVariants": {
     "impact": {
-      "eyebrow": "Deux univers. Une même énergie.",
+      "eyebrow": "",
       "title": "PIRATE",
       "accent": "DJ & BEATMAKER",
-      "genreLine": "URBAN & HOUSE MUSIC",
+      "genreLine": "OPEN FORMAT",
       "description": "Du Hip-Hop, R&B et Trap aux sonorités House, Pirate navigue entre culture urbaine et musique électronique avec une signature pensée pour le dancefloor.",
-      "layout": "impact",
+      "layout": "showcase",
+      "fullScreen": true,
+      "hideDesktopRightFade": true,
       "image": {
         "src": "/pirate/hero/pirate-hero-yellow.png",
-        "alt": "DJ Pirate en veste bleue et lunettes de soleil",
+        "alt": "DJ Pirate en veste jaune et lunettes de soleil",
         "badge": "DJ PIRATE",
         "caption": "Des Caraïbes aux scènes européennes",
         "position": "center 57%"
@@ -132,15 +133,15 @@ const piratePressKit: PressKitConfig = {
       ]
     },
     "interactive": {
-      "eyebrow": "Deux univers. Une même énergie.",
+      "eyebrow": "",
       "title": "PIRATE",
       "accent": "DJ & BEATMAKER",
-      "genreLine": "URBAN & HOUSE MUSIC",
+      "genreLine": "OPEN FORMAT",
       "description": "Du Hip-Hop, R&B et Trap aux sonorités House, Pirate navigue entre culture urbaine et musique électronique avec une signature pensée pour le dancefloor.",
       "layout": "interactive",
       "image": {
         "src": "/pirate/hero/pirate-hero-yellow.png",
-        "alt": "DJ Pirate en veste bleue et lunettes de soleil",
+        "alt": "DJ Pirate en veste jaune et lunettes de soleil",
         "badge": "DJ PIRATE",
         "caption": "Des Caraïbes aux scènes européennes",
         "position": "center 57%"
@@ -177,15 +178,15 @@ const piratePressKit: PressKitConfig = {
       ]
     },
     "showcase": {
-      "eyebrow": "Deux univers. Une même énergie.",
+      "eyebrow": "",
       "title": "PIRATE",
       "accent": "DJ & BEATMAKER",
-      "genreLine": "URBAN & HOUSE MUSIC",
+      "genreLine": "OPEN FORMAT",
       "description": "Du Hip-Hop, R&B et Trap aux sonorités House, Pirate navigue entre culture urbaine et musique électronique avec une signature pensée pour le dancefloor.",
       "layout": "showcase",
       "image": {
         "src": "/pirate/hero/pirate-hero-yellow-mobile.png",
-        "alt": "DJ Pirate en veste bleue et lunettes de soleil",
+        "alt": "DJ Pirate en veste jaune et lunettes de soleil",
         "badge": "DJ PIRATE",
         "caption": "Des Caraïbes aux scènes européennes",
         "position": "center 22%"
@@ -267,20 +268,6 @@ const piratePressKit: PressKitConfig = {
         ]
       },
       {
-        "title": "Collaborations",
-        "icon": "handshake",
-        "items": [
-          {
-            "logo": "/pirate/brands/intersport-logo.svg",
-            "alt": "Intersport"
-          },
-          {
-            "logo": "/pirate/brands/adidas-logo.svg",
-            "alt": "Adidas"
-          }
-        ]
-      },
-      {
         "title": "France",
         "icon": "map-pin",
         "items": [
@@ -344,12 +331,15 @@ const piratePressKit: PressKitConfig = {
   },
   "brands": {
     "eyebrow": "",
-    "title": "",
+    "title": "Collaborations",
     "intro": "",
     "supportingText": "",
     "categories": [],
     "itemLabel": "",
-    "items": []
+    "items": [
+      { "name": "Intersport", "logo": "/pirate/brands/intersport-logo.svg", "logoInvert": true },
+      { "name": "Adidas", "logo": "/pirate/brands/adidas-logo.svg", "logoInvert": true }
+    ]
   },
   "rider": {
     "eyebrow": "06 / Setup technique",
@@ -566,6 +556,7 @@ const piratePressKit: PressKitConfig = {
 
 export const djPirateClient: ClientConfig = {
 ...{
+  "presentation": "slyd-poster",
   "slug": "dj-pirate",
   "slugAliases": [
     "pirate"

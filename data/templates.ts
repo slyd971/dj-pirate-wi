@@ -76,7 +76,7 @@ export const templateThemes: Record<TemplateId, TemplateTheme> = {
     accentStrong: "#FFD800",
     accentSoft: "#FFE97A",
     accentRgb: "245 196 0",
-    background: "#0B0900",
+    background: "#050505",
     text: "#FFFEF0",
   },
   orange: {

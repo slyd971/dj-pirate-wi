@@ -89,7 +89,7 @@ export function Footer({
                 src={logo.src}
                 alt={logo.alt}
                 className="h-12 w-auto max-w-[11rem] object-contain object-left md:h-16 md:max-w-[13rem]"
-                style={logo.invert ? { filter: "invert(1)" } : undefined}
+                style={{ maxWidth: "13rem", ...(logo.invert ? { filter: "invert(1)" } : {}) }}
               />
             ) : (
               client.name

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Disc3, Instagram, Music2, Play, Youtube } from "lucide-react";
+import { CountUpValue } from "@/components/press-kit/CountUpValue";
 import type { PressKitConfig } from "@/data/config";
 import type { TemplateVariantId } from "@/data/templates";
 
@@ -205,13 +206,13 @@ function HeroVariantBody({
 }: HeroSectionProps & { idOverride?: string; compactMobile?: boolean }) {
   const hero = heroVariants[variant];
   const hasHeroImage = Boolean(hero.image.src);
+  const light = Boolean(hero.fullScreen && hero.lightBackdrop);
   const hasEyebrow = Boolean(hero.eyebrow.trim());
   const hasStats = hero.stats.length > 0;
   const statGridClass = getHeroStatGridClass(variant, hero.stats.length);
 
   const heroFallback = (
     <div className="relative flex h-[48svh] w-full items-end overflow-hidden rounded-[1.2rem] bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_100%)] md:h-[76svh] md:rounded-[1.4rem]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgb(var(--pk-accent-rgb)/0.35),transparent_26%),radial-gradient(circle_at_78%_18%,rgba(255,255,255,0.08),transparent_18%),linear-gradient(180deg,rgba(0,0,0,0.0)_0%,rgba(0,0,0,0.52)_100%)]" />
       <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px]" />
       <div className="relative z-10 p-6 md:p-8">
         <div className="text-[10px] uppercase tracking-[0.24em] text-[var(--pk-accent-soft)] md:text-xs md:tracking-[0.3em]">
@@ -273,12 +274,11 @@ function HeroVariantBody({
             <div className="h-full w-full bg-[var(--pk-bg)]" />
           )}
           <div className="absolute inset-0 bg-black/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgb(var(--pk-accent-rgb)/0.22),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(255,255,255,0.06),transparent_24%),radial-gradient(circle_at_50%_100%,rgb(var(--pk-accent-rgb)/0.12),transparent_32%)]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--pk-bg)] via-black/35 to-black/20" />
         </div>
 
         <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-center px-4 py-10 md:min-h-[82svh] md:px-6 md:py-12 lg:min-h-[78svh] lg:justify-start lg:pt-16 lg:pb-8">
-          <div className="w-full max-w-3xl">
+          <div className={`w-full max-w-3xl ${hero.contentClassName ?? ""}`}>
             {hasEyebrow && (
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/35 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-white/75 backdrop-blur-md md:px-4 md:py-2 md:text-[11px] md:tracking-[0.28em]">
                 <Disc3 className="h-3 w-3 text-[var(--pk-accent)] md:h-3.5 md:w-3.5" />
@@ -303,7 +303,7 @@ function HeroVariantBody({
             {hero.mediaCard && (
               <a
                 href={hero.mediaCard.href}
-                className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5 text-left backdrop-blur-sm transition duration-300 hover:border-[rgb(var(--pk-accent-rgb)/0.4)] hover:shadow-[0_0_30px_rgb(var(--pk-accent-rgb)/0.14)] md:rounded-[2rem]"
+                className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5 text-left backdrop-blur-sm transition duration-300 hover:border-[rgb(var(--pk-accent-rgb)/0.4)] md:rounded-[2rem]"
               >
                 <img
                   src={hero.mediaCard.imageSrc}
@@ -366,32 +366,46 @@ function HeroVariantBody({
     return (
       <section
         id={idOverride}
-        className="relative scroll-mt-24 overflow-hidden pt-16 md:pt-20"
+        className={`relative scroll-mt-24 overflow-hidden ${hero.fullScreen ? "flex min-h-svh flex-col" : "pt-16 md:pt-20"}`}
+        {...(light ? { "data-pk-hero-light": "" } : {})}
+        style={light ? { backgroundColor: hero.lightBackdrop } : undefined}
       >
-        <div className="absolute inset-0">
+        <div className={`absolute inset-x-0 ${hero.fullScreen ? (light ? "top-[69px] h-[50svh] md:inset-y-0 md:left-[38%] md:top-0 md:h-auto" : "top-[69px] h-[80svh] md:inset-y-0 md:left-[38%] md:h-auto") : "inset-y-0"}`}>
           {hasHeroImage ? (
             <img
               src={hero.image.src}
               alt={hero.image.alt}
-              className="h-full w-full object-cover"
-              style={{ height: "100%", objectPosition: hero.image.position ?? "center" }}
+              className={`h-full w-full object-cover${hero.image.shiftX ? " md:translate-x-[var(--hero-shift)]" : ""}`}
+              style={{ height: "100%", objectPosition: hero.image.position ?? "center", ...(hero.image.shiftX ? ({ "--hero-shift": hero.image.shiftX } as React.CSSProperties) : {}), ...(light ? { maskImage: "linear-gradient(to right, transparent 0%, #000 22%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 22%)" } : {}) }}
             />
           ) : (
             <div className="h-full w-full bg-[var(--pk-bg)]" />
           )}
-          <div className="absolute inset-0 bg-black/12" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgb(var(--pk-accent-rgb)/0.14),transparent_30%)]" />
-          <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:34px_34px]" />
+          {!light && <div className={`absolute inset-0 ${hero.fullScreen ? "bg-black/20 md:bg-black/15" : "bg-black/12"}`} />}
+          {hero.mobileRightFade && (
+            <div className="absolute inset-y-0 right-0 w-[42%] bg-[linear-gradient(to_left,var(--pk-bg)_0%,var(--pk-bg)_72%,transparent_100%)] md:hidden" />
+          )}
+          {!light && (<>
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--pk-bg)] via-transparent to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/72 via-black/38 to-transparent" />
+          </>)}
+          {/* Desktop edge fades sit on top so the photo melts into the page with no visible seam. */}
+          {hero.fullScreen && !light && (
+            <>
+            <div className="absolute inset-y-0 left-0 hidden w-1/2 bg-[linear-gradient(to_right,var(--pk-bg)_0%,rgb(5_5_5/0.6)_40%,transparent_100%)] md:block" />
+            {!hero.hideDesktopRightFade && (
+              <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-[linear-gradient(to_left,var(--pk-bg)_0%,var(--pk-bg)_72%,transparent_100%)] md:block" />
+            )}
+            </>
+          )}
         </div>
 
         <div
-          className={`relative mx-auto flex min-h-[90svh] max-w-7xl flex-col justify-center px-4 py-10 md:min-h-[84svh] md:px-6 md:py-12 lg:min-h-[82svh] lg:justify-start lg:pt-20 lg:pb-10 ${
+          className={`relative mx-auto flex max-w-7xl flex-col px-4 md:px-6 ${hero.fullScreen ? (light ? "w-full flex-1 justify-end pb-10 pt-[calc(69px+50svh+1.5rem)] md:justify-center md:pb-10 md:pt-28" : "w-full flex-1 justify-end pb-10 pt-[max(22rem,48svh)] md:justify-center md:pb-10 md:pt-28") : "min-h-[90svh] justify-center py-10 md:min-h-[84svh] md:py-12 lg:min-h-[82svh] lg:justify-start lg:pt-20 lg:pb-10"} ${
             compactMobile ? "items-center justify-end pb-12 text-center md:items-stretch md:justify-start md:pb-10 md:text-left" : ""
           }`}
         >
-          <div className={`w-full max-w-3xl ${compactMobile ? "flex flex-1 flex-col items-center pt-[30vh] md:block md:flex-none md:pt-0" : ""}`}>
+          <div className={`w-full max-w-3xl ${hero.contentClassName ?? ""} ${compactMobile ? "flex flex-1 flex-col items-center pt-[30vh] md:block md:flex-none md:pt-0" : ""}`}>
             {hasEyebrow && !compactMobile && (
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/35 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-white/75 backdrop-blur-md md:px-4 md:py-2 md:text-[11px] md:tracking-[0.28em]">
                 <Disc3 className="h-3 w-3 text-[var(--pk-accent)] md:h-3.5 md:w-3.5" />
@@ -444,14 +458,14 @@ function HeroVariantBody({
 
           {socialsPosition === "before-stats" && socialLinks}
           {hasStats && (
-            <div data-pk-stats className={`mt-8 grid gap-3 md:mt-10 md:gap-4 ${statGridClass}`}>
+            <div data-pk-stats className={`mt-8 grid gap-3 md:mt-10 md:gap-4 ${statGridClass}${light ? " md:max-w-[54%]" : ""}`}>
               {hero.stats.map((stat) => (
                 <div
                   key={stat.label}
                   className={`${getHeroStatCardClass(stat.value)} flex flex-col items-center text-center`}
                 >
                   <div className={getHeroStatValueClass(stat.value)}>
-                    {stat.value}
+                    {hero.animateStats ? <CountUpValue value={stat.value} /> : stat.value}
                   </div>
                   <div className={getHeroStatLabelClass(stat.label)}>
                     {stat.label}
@@ -469,7 +483,6 @@ function HeroVariantBody({
 
   return (
     <section id={idOverride} className="relative scroll-mt-24 overflow-hidden pt-20 md:pt-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_12%,rgb(var(--pk-accent-rgb)/0.22),transparent_24%),radial-gradient(circle_at_82%_8%,rgb(var(--pk-accent-rgb)/0.08),transparent_20%),radial-gradient(circle_at_50%_100%,rgba(255,255,255,0.035),transparent_30%)]" />
       <div className="absolute inset-0 opacity-15 [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:34px_34px]" />
       <div className="absolute inset-0 bg-gradient-to-b from-[var(--pk-bg)]/15 via-transparent to-[var(--pk-bg)]" />
 
@@ -480,7 +493,7 @@ function HeroVariantBody({
         animate="visible"
       >
         <div className="grid items-center gap-6 md:gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(360px,0.86fr)] lg:gap-10">
-          <motion.div className="order-1 relative z-10" variants={heroContainerReveal}>
+          <motion.div className={`order-1 relative z-10 ${hero.contentClassName ?? ""}`} variants={heroContainerReveal}>
             {hasEyebrow && (
               <motion.div
                 variants={heroReveal}
@@ -537,7 +550,7 @@ function HeroVariantBody({
                     href={cta.href}
                     className={
                       cta.variant === "primary"
-                        ? "inline-flex min-w-0 items-center justify-center rounded-full bg-[var(--pk-accent)] px-4 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-[0_18px_45px_rgb(var(--pk-accent-rgb)/0.22)] transition hover:-translate-y-0.5 hover:bg-[var(--pk-accent-strong)] md:px-7 md:text-[11px] md:tracking-[0.22em]"
+                        ? "inline-flex min-w-0 items-center justify-center rounded-full bg-[var(--pk-accent)] px-4 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 hover:bg-[var(--pk-accent-strong)] md:px-7 md:text-[11px] md:tracking-[0.22em]"
                         : "inline-flex min-w-0 items-center justify-center rounded-full border border-white/14 bg-white/[0.04] px-3 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-white/82 transition hover:-translate-y-0.5 hover:border-white/22 hover:bg-white/[0.08] hover:text-white md:px-5 md:text-[11px] md:tracking-[0.18em]"
                     }
                   >
@@ -551,7 +564,7 @@ function HeroVariantBody({
                     rel={cta.external ? "noreferrer" : undefined}
                     className={
                       cta.variant === "primary"
-                        ? "inline-flex min-w-0 items-center justify-center rounded-full bg-[var(--pk-accent)] px-4 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-[0_18px_45px_rgb(var(--pk-accent-rgb)/0.22)] transition hover:-translate-y-0.5 hover:bg-[var(--pk-accent-strong)] md:px-7 md:text-[11px] md:tracking-[0.22em]"
+                        ? "inline-flex min-w-0 items-center justify-center rounded-full bg-[var(--pk-accent)] px-4 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 hover:bg-[var(--pk-accent-strong)] md:px-7 md:text-[11px] md:tracking-[0.22em]"
                         : "inline-flex min-w-0 items-center justify-center rounded-full border border-white/14 bg-white/[0.04] px-3 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-white/82 transition hover:-translate-y-0.5 hover:border-white/22 hover:bg-white/[0.08] hover:text-white md:px-5 md:text-[11px] md:tracking-[0.18em]"
                     }
                   >
@@ -566,8 +579,6 @@ function HeroVariantBody({
             className="pk-hero-visual order-2 relative lg:justify-self-end"
             variants={heroImageReveal}
           >
-            <div className="absolute -left-4 top-8 h-28 w-28 rounded-full bg-[rgb(var(--pk-accent-rgb)/0.15)] blur-3xl md:-left-6 md:h-36 md:w-36" />
-            <div className="absolute -right-4 bottom-6 h-28 w-28 rounded-full bg-[rgb(var(--pk-accent-rgb)/0.08)] blur-3xl md:h-36 md:w-36" />
 
             <div className="relative overflow-hidden rounded-[1.45rem] border border-white/8 bg-white/[0.03] p-2 shadow-[0_28px_70px_rgba(0,0,0,0.34)] backdrop-blur-sm md:max-w-[34rem] md:rounded-[1.9rem] md:p-2.5">
               {hasHeroImage ? (
@@ -606,7 +617,8 @@ function HeroVariantBody({
         {hasStats && (
           <motion.div
             variants={heroReveal}
-            data-pk-stats className={`mt-5 grid gap-2.5 md:mt-7 md:gap-3 ${statGridClass}`}
+            data-pk-stats
+            className={`mt-5 grid gap-2.5 md:mt-7 md:gap-3 ${statGridClass}`}
           >
             {hero.stats.map((stat, index) => (
               <div

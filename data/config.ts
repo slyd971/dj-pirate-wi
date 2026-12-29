@@ -98,6 +98,8 @@ export type PressKitConfig = {
   artist: {
     name: string;
     stageLabel: string;
+    /** Optionnel : affiche aussi le sous-titre (stageLabel) à côté du logo dans le header mobile. */
+    showStageLabelOnMobile?: boolean;
     logo: {
       src: string;
       alt: string;
@@ -117,6 +119,17 @@ export type PressKitConfig = {
     {
       eyebrow: string;
       title: string;
+      /** Optionnel : classes Tailwind ajoutées au bloc texte du hero (ex. padding-top pour descendre titre et sous-titre). */
+      contentClassName?: string;
+      fullScreen?: boolean;
+      /** Optionnel (hero plein écran) : fond clair uni (hex) à gauche de la photo, textes sombres, aucun voile noir ; la photo est décalée à droite. */
+      lightBackdrop?: string;
+      /** Optionnel : anime les chiffres du hero (compteur de 0 à la valeur) à leur apparition. */
+      animateStats?: boolean;
+      /** Optionnel : fondu sur le bord droit de la photo en mobile (masque un élément gênant à droite). */
+      mobileRightFade?: boolean;
+      /** Optionnel : désactive le fondu sombre sur le bord droit du hero plein écran (desktop), pour un sujet placé à droite de la photo. */
+      hideDesktopRightFade?: boolean;
       accent: string;
       genreLine?: string;
       description: string;
@@ -127,6 +140,8 @@ export type PressKitConfig = {
         badge: string;
         caption: string;
         position?: string;
+        /** Optionnel : décale la photo vers la droite sur desktop (ex. "12%"), pour le hero plein écran. */
+        shiftX?: string;
       };
       ctas: CtaLink[];
       stats: StatItem[];
@@ -156,10 +171,17 @@ export type PressKitConfig = {
     title: string;
     description: string;
     itemIconOverrides?: Record<string, { src: string; alt: string }>;
+    /** Optionnel : photo affichée à côté des listes (desktop) pour casser le rythme du bloc. */
+    image?: { src: string; alt: string; position?: string; /** Cadrage vertical spécifique mobile (sinon `position`). */ mobilePosition?: string };
     regions: Array<{
       title: string;
-      icon: "map-pin" | "globe" | "handshake";
-      items: Array<string | { logo: string; alt: string }>;
+      icon: "map-pin" | "globe";
+      items: string[];
+      display?: "flags" | "pairs" | "featured";
+      // flags : grille de drapeaux (desktop : une rangée) ; pairs : « Nom — Ville » en lignes à deux colonnes ;
+      // featured : les items « Nom | note » sont mis en avant en grand (desktop).
+      /** Avec display "flags" : dossier des drapeaux SVG nommés par code pays (ex. /x/flags → fr.svg). */
+      flagsPath?: string;
     }>;
   };
   highlights?: {
@@ -260,6 +282,8 @@ export type PressKitConfig = {
   rider?: {
     eyebrow: string;
     title: string;
+    /** Optionnel : groupes repliables (accordéon) sur mobile pour gagner de la place. */
+    mobileAccordion?: boolean;
     groups: Array<{
       title: string;
       items: string[];
@@ -294,6 +318,8 @@ export type PressKitConfig = {
     title: string;
     description: string;
     methods: ContactMethod[];
+    /** Optionnel : photo affichée sous le texte de la section contact. */
+    image?: { src: string; alt: string; position?: string };
   };
   gallery: {
     eyebrow: string;

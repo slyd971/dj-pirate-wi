@@ -155,3 +155,15 @@ export function getResolvedNavigation(
     items: config.navigation.items.filter((item) => visibleSections.has(item.href)),
   };
 }
+
+/** Instagram + email shown at the bottom of the open mobile menu. */
+export function getMenuFooterLinks(config: PressKitConfig) {
+  return config.contact.methods
+    .filter((method) => method.icon === "instagram" || method.icon === "mail")
+    .map((method) => ({
+      label: method.icon === "mail" ? method.value : method.label,
+      href: method.href,
+      icon: method.icon as "instagram" | "mail",
+      external: Boolean(method.external),
+    }));
+}
