@@ -68,7 +68,14 @@ export function RiderSection({ rider }: RiderSectionProps) {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-              {rider.vhr.groups.map((group) => (
+              {rider.mobileAccordion ? rider.vhr.groups.map((group, index) => (
+                <RiderGroupAccordion
+                  key={group.title}
+                  title={group.title}
+                  items={group.items}
+                  defaultOpen={index === 0}
+                />
+              )) : rider.vhr.groups.map((group) => (
                 <div
                   key={group.title}
                   className="rounded-[1.2rem] border border-white/10 bg-white/[0.025] p-5 md:rounded-[1.5rem] md:p-7"

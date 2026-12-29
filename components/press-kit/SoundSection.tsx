@@ -19,7 +19,7 @@ export function SoundSection({ sound }: SoundSectionProps) {
               {sound.eyebrow}
             </div>
 
-            <h2 className="mt-3 text-3xl font-black uppercase leading-[0.95] md:mt-4 md:text-6xl md:leading-[0.92]">
+            <h2 className="mt-3 whitespace-pre-line text-3xl font-black uppercase leading-[0.95] md:mt-4 md:text-6xl md:leading-[0.92]">
               {sound.title}
             </h2>
 
@@ -29,7 +29,7 @@ export function SoundSection({ sound }: SoundSectionProps) {
               ))}
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3 md:mt-10">
+            <div className="mt-10 hidden flex-wrap gap-3 lg:flex">
               <a
                 href={sound.cta.href}
                 target={sound.cta.external ? "_blank" : undefined}
@@ -44,16 +44,17 @@ export function SoundSection({ sound }: SoundSectionProps) {
           {hasEmbed ? (
             <div className="relative">
 
-              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5 p-3 backdrop-blur-sm md:rounded-[2rem] md:p-4">
+              <div className="relative -mx-4 overflow-hidden md:mx-0 md:rounded-[2rem] md:border md:border-white/10 md:bg-white/5 md:p-4 md:backdrop-blur-sm">
                 <iframe
                   title={sound.embedTitle}
                   width="100%"
-                  height="260"
+                  height="400"
                   scrolling="no"
                   frameBorder="no"
                   allow="autoplay"
                   src={sound.embedUrl}
-                  className="rounded-xl md:h-[300px]"
+                  loading="lazy"
+                  className="block h-[400px] w-full md:h-[300px] md:rounded-xl"
                 />
               </div>
             </div>
@@ -72,6 +73,16 @@ export function SoundSection({ sound }: SoundSectionProps) {
               </div>
             </div>
           )}
+          <div className="flex lg:hidden">
+            <a
+              href={sound.cta.href}
+              target={sound.cta.external ? "_blank" : undefined}
+              rel={sound.cta.external ? "noreferrer" : undefined}
+              className="w-full text-center rounded-full bg-[var(--pk-accent)] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition hover:-translate-y-0.5 hover:bg-[var(--pk-accent-strong)] md:px-6 md:py-3 md:text-sm md:tracking-[0.22em]"
+            >
+              {sound.cta.label}
+            </a>
+          </div>
         </div>
       </div>
     </section>

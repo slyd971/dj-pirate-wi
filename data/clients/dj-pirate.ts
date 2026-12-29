@@ -301,7 +301,7 @@ const piratePressKit: PressKitConfig = {
       "external": true
     },
     "embedTitle": "DJ Pirate sur SoundCloud",
-    "embedUrl": "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/djpirate-13&color=%23F5C400&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"
+    "embedUrl": "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/djpirate-13&color=%23F5C400&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false&show_playcount=false&sharing=false&buying=false&download=false"
   },
   "videos": {
     "eyebrow": "04 / Live",
@@ -340,6 +340,7 @@ const piratePressKit: PressKitConfig = {
   "rider": {
     "eyebrow": "06 / Setup technique",
     "title": "Le setup\nde DJ Pirate.",
+    "mobileAccordion": true,
     "groups": [
       {
         "title": "Table / contrôleur",
